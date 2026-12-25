@@ -1,0 +1,17 @@
+@font-face {
+    font-family: "KF Charcoal";
+    src: url("/fonts/charcoal-12.woff2") format("woff2");
+    font-display: block;
+}
+
+@font-face {
+    font-family: "KF Geneva 12";
+    src: url("/fonts/geneva-12.woff2") format("woff2");
+    font-display: block;
+}
+
+@font-face {
+    font-family: "KF Geneva 9";
+    src: url("/fonts/geneva-9.woff2") format("woff2");
+    font-display: block;
+}

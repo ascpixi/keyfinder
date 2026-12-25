@@ -1,0 +1,198 @@
+---
+import Desktop from "../layouts/Desktop.astro";
+import Window from "../components/Window.astro";
+import Button from "../components/Button.astro";
+import Well from "../components/Well.astro";
+import Meter from "../components/Meter.astro";
+
+const base = import.meta.env.BASE_URL;
+
+const keys = [
+    { name: "C major", detail: "8B · relative of A minor", fit: 1 },
+    { name: "A minor", detail: "8A · 1 note outside: G♯", fit: 0.93 },
+    { name: "G major", detail: "9B · 1 note outside: F", fit: 0.74 },
+    { name: "F major", detail: "7B · 1 note outside: B♭", fit: 0.61 },
+    { name: "E minor", detail: "9A · 2 notes outside", fit: 0.38 },
+    { name: "D♭ major", detail: "3B · 5 notes outside", fit: 0.07 },
+];
+
+const swatches = [
+    "ink", "ink-soft", "desktop", "paper",
+    "face-light", "face", "face-shade", "face-deep",
+    "grape-light", "grape", "grape-shade", "grape-deep",
+    "tangerine-light", "tangerine", "tangerine-shade", "tangerine-deep",
+];
+---
+
+<Desktop title="Keyfind - System">
+    <Window id="type" title="Type" x={24} y={24} width={368}>
+        <Well>
+            <p class="text-display">C♯ minor</p>
+            <p class="text-small text-muted">Charcoal at 24px (2x)</p>
+        </Well>
+        <Well>
+            <p class="text-chrome">Charcoal 12 - window titles, buttons, names</p>
+            <p>Geneva 12 - body copy. Drop an FL Studio score or a MIDI file and Keyfind lists the keys that fit, best first.</p>
+            <p class="text-small">Geneva 9 - secondary text, captions, Camelot codes 8B 9A</p>
+        </Well>
+        <Well>
+            <p class="text-chrome">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+            <p class="text-chrome">abcdefghijklmnopqrstuvwxyz 0123456789</p>
+            <p class="text-chrome">C♯ D♭ E♮ F♯ G♭ A♯ B♭ - "quotes" …</p>
+            <p>C♯ D♭ E♮ F♯ G♭ A♯ B♭ 0123456789</p>
+            <p class="text-small">C♯ D♭ E♮ F♯ G♭ A♯ B♭ 0123456789</p>
+        </Well>
+    </Window>
+
+    <Window id="buttons" title="Buttons" x={416} y={24} width={296}>
+        <div class="row">
+            <Button>Default</Button>
+            <Button variant="primary">Primary</Button>
+            <Button variant="accent">Accent</Button>
+        </div>
+        <div class="row">
+            <Button aria-pressed="true">Pressed</Button>
+            <Button variant="primary" aria-pressed="true">Pressed</Button>
+            <Button variant="accent" aria-pressed="true">Pressed</Button>
+        </div>
+        <div class="row">
+            <Button disabled>Disabled</Button>
+            <Button variant="primary" data-open-about>
+                <img src={`${base}icons/keys.png`} width="16" height="16" alt="" />
+                About Keyfind
+            </Button>
+        </div>
+    </Window>
+
+    <Window id="drop" title="Drop a Score" x={416} y={176} width={296}>
+        <Well class="drop" data-drop-demo>
+            <img src={`${base}icons/score.png`} width="32" height="32" alt="" />
+            <p class="text-chrome">Drop a score here</p>
+            <p class="text-small text-muted">.fsc or .mid</p>
+        </Well>
+        <Well class="drop" data-dragover>
+            <img src={`${base}icons/score.png`} width="32" height="32" alt="" />
+            <p class="text-chrome">Release to analyse</p>
+            <p class="text-small text-muted">data-dragover</p>
+        </Well>
+        <div class="row">
+            <Button data-toggle-dragover>Toggle drag-over</Button>
+        </div>
+    </Window>
+
+    <Window id="keys" title="Keys That Fit" x={736} y={24} width={336}>
+        <Well flush>
+            <ol class="rank-list">
+                {
+                    keys.map((key, index) => (
+                        <li class="rank-row" aria-selected={index === 0 ? "true" : undefined}>
+                            <span class="rank-row__rank">{index + 1}</span>
+                            <span class="rank-row__name">{key.name}</span>
+                            <span class="rank-row__detail">{key.detail}</span>
+                            <Meter value={key.fit} label={`${key.name} fit`} />
+                        </li>
+                    ))
+                }
+            </ol>
+        </Well>
+    </Window>
+
+    <Window id="meters" title="Meters" x={664} y={256} width={336}>
+        <Well>
+            <dl class="meters">
+                {
+                    [0, 0.25, 0.5, 0.75, 1].map(value => (
+                        <>
+                            <dt class="text-small">{value * 100}%</dt>
+                            <dd><Meter value={value} /></dd>
+                        </>
+                    ))
+                }
+            </dl>
+        </Well>
+    </Window>
+
+    <Window id="palette" title="Palette" x={24} y={404} width={368}>
+        <ul class="swatches">
+            {
+                swatches.map(name => (
+                    <li>
+                        <span class="swatch" style={`background: var(--${name})`}></span>
+                        <span class="text-small">{name}</span>
+                    </li>
+                ))
+            }
+        </ul>
+    </Window>
+
+    <Window id="about" title="About Keyfind" x={480} y={260} width={256} hidden>
+        <Well>
+            <p class="text-chrome">Keyfind 1.0</p>
+            <p>Opened by a page script with <code>removeAttribute("hidden")</code>; it comes to the front by itself.</p>
+        </Well>
+        <div class="row end">
+            <Button variant="primary" data-close-about>OK</Button>
+        </div>
+    </Window>
+</Desktop>
+
+<script>
+    const about = document.getElementById("about");
+
+    document.querySelector("[data-open-about]")?.addEventListener("click", () => about?.removeAttribute("hidden"));
+    document.querySelector("[data-close-about]")?.addEventListener("click", () => about?.setAttribute("hidden", ""));
+
+    document.querySelector("[data-toggle-dragover]")?.addEventListener("click", () => {
+        document.querySelector("[data-drop-demo]")?.toggleAttribute("data-dragover");
+    });
+</script>
+
+<style>
+    .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-3);
+    }
+
+    .end {
+        justify-content: end;
+    }
+
+    .drop {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--space-2);
+        padding: var(--space-5) var(--space-4);
+    }
+
+    .meters {
+        display: grid;
+        grid-template-columns: 32px 1fr;
+        align-items: center;
+        gap: var(--space-3) var(--space-4);
+    }
+
+    .swatches {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: var(--space-3);
+        padding: 0;
+        list-style: none;
+    }
+
+    .swatches li {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-1);
+    }
+
+    .swatch {
+        height: 24px;
+        border: 1px solid var(--ink);
+    }
+
+    code {
+        font-family: var(--font-small);
+    }
+</style>

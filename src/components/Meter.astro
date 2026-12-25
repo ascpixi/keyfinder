@@ -1,0 +1,25 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { clamp } from "../util.ts";
+
+interface Props extends HTMLAttributes<"div"> {
+    value: number;
+    label?: string;
+}
+
+const { value, label, class: className, style, ...attributes } = Astro.props;
+const clamped = clamp(value, 0, 1);
+---
+
+<div
+    class:list={["meter", className]}
+    role="meter"
+    aria-label={label}
+    aria-valuemin="0"
+    aria-valuemax="100"
+    aria-valuenow={Math.round(clamped * 100)}
+    style={`--value: ${clamped};${style ?? ""}`}
+    {...attributes}
+>
+    <div class="meter__fill"></div>
+</div>

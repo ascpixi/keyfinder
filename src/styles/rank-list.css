@@ -1,0 +1,70 @@
+.rank-list {
+    padding: 0;
+    list-style: none;
+}
+
+.rank-row {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr) 96px;
+    grid-template-areas:
+        "rank name meter"
+        "rank detail meter";
+    column-gap: var(--space-4);
+    align-items: center;
+    padding: var(--space-2) var(--space-3) 5px;
+    background: url("/patterns/rule.png") 0 100% / 2px 1px repeat-x;
+}
+
+.rank-row:last-child {
+    background: none;
+}
+
+.rank-row__rank {
+    grid-area: rank;
+    align-self: start;
+    font-family: var(--font-chrome);
+    line-height: var(--leading-chrome);
+    text-align: right;
+    color: var(--ink-soft);
+}
+
+.rank-row__name {
+    grid-area: name;
+    overflow: hidden;
+    font-family: var(--font-chrome);
+    line-height: var(--leading-chrome);
+    white-space: nowrap;
+}
+
+.rank-row__detail {
+    grid-area: detail;
+    overflow: hidden;
+    font-family: var(--font-small);
+    line-height: var(--leading-small);
+    white-space: nowrap;
+    color: var(--ink-soft);
+}
+
+.rank-row .meter {
+    grid-area: meter;
+}
+
+.rank-row--chord {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+        "name aside"
+        "detail aside";
+    padding-left: var(--space-4);
+}
+
+.rank-row--chord .rank-row__rank {
+    display: none;
+}
+
+.rank-row__aside {
+    grid-area: aside;
+}
+
+.rank-row[aria-selected="true"] {
+    background-color: var(--grape-light);
+}

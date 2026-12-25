@@ -1,0 +1,153 @@
+---
+import "../styles/global.css";
+
+interface Props {
+    title: string;
+}
+
+const { title } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{title}</title>
+        <link rel="icon" type="image/png" href={`${base}icons/keys.png`} />
+        <link rel="preload" href={`${base}fonts/charcoal-12.woff2`} as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href={`${base}fonts/geneva-12.woff2`} as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href={`${base}fonts/geneva-9.woff2`} as="font" type="font/woff2" crossorigin />
+        <script is:inline>
+            // On a fractional devicePixelRatio (125%, 150%), one CSS pixel would straddle device
+            // pixels and smear every 1px line. We scale the desktop by floor(dpr) / dpr to put
+            // one CSS pixel back on a whole number of device pixels.
+            (() => {
+                const root = document.documentElement;
+                let resolution;
+
+                function snapToDevicePixels() {
+                    const ratio = window.devicePixelRatio;
+                    root.style.setProperty("--pixel-scale", String(Math.max(1, Math.floor(ratio)) / ratio));
+
+                    resolution?.removeEventListener("change", snapToDevicePixels);
+                    resolution = matchMedia(`(resolution: ${ratio}dppx)`);
+                    resolution.addEventListener("change", snapToDevicePixels);
+                }
+
+                snapToDevicePixels();
+                addEventListener("resize", snapToDevicePixels);
+            })();
+        </script>
+    </head>
+    <body>
+        <div class="desktop">
+            <header class="menubar">
+                <a class="menu-title menu-title--app" href={base}>
+                    <img src={`${base}icons/keys.png`} width="16" height="14" alt="" />
+                    Keyfind
+                </a>
+                <time class="menu-title" data-clock></time>
+            </header>
+            <main class="windows" data-desktop>
+                <slot />
+            </main>
+        </div>
+    </body>
+</html>
+
+<script>
+    const clock = document.querySelector<HTMLTimeElement>("[data-clock]")!;
+
+    function showTime(now: Date) {
+        const hours = now.getHours() % 12 || 12;
+        const minutes = String(now.getMinutes()).padStart(2, "0");
+        const meridiem = now.getHours() < 12 ? "AM" : "PM";
+        clock.dateTime = `${String(now.getHours()).padStart(2, "0")}:${minutes}`;
+        clock.textContent = `${hours}:${minutes} ${meridiem}`;
+    }
+
+    function tick() {
+        const now = new Date();
+        showTime(now);
+        setTimeout(tick, 60_000 - now.getSeconds() * 1000 - now.getMilliseconds());
+    }
+
+    tick();
+</script>
+
+<style>
+    .desktop {
+        display: grid;
+        grid-template-rows: var(--menubar-height) minmax(0, 1fr);
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: round(down, 100vw / var(--pixel-scale), 1px);
+        height: round(down, 100vh / var(--pixel-scale), 1px);
+        overflow: hidden;
+        background: url("/patterns/desktop.png") 0 0 / 4px 4px;
+        transform: scale(var(--pixel-scale));
+        transform-origin: 0 0;
+    }
+
+    .menubar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+        z-index: 1;
+        padding: 0 var(--space-3);
+        border-bottom: 1px solid var(--ink);
+        background: var(--face);
+        box-shadow: inset 0 1px var(--paper), inset 0 -1px var(--face-shade);
+        font-family: var(--font-chrome);
+        line-height: var(--leading-chrome);
+        white-space: nowrap;
+        user-select: none;
+    }
+
+    .menu-title {
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+        height: 100%;
+        padding: 0 var(--space-4);
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .menu-title--app:active {
+        background: var(--grape-deep);
+        color: var(--paper);
+    }
+
+    [data-clock]:empty {
+        visibility: hidden;
+    }
+
+    .windows {
+        position: relative;
+        z-index: 0;
+    }
+
+    @media (width <= 640px) {
+        .desktop {
+            position: static;
+            width: auto;
+            height: auto;
+            min-height: 100vh;
+            overflow: visible;
+            transform: none;
+            zoom: var(--pixel-scale);
+        }
+
+        .windows {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-6);
+            padding: var(--space-6) var(--space-4);
+        }
+    }
+</style>

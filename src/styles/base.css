@@ -1,0 +1,133 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--desktop);
+    color: var(--ink);
+    font: var(--text) / var(--leading-body) var(--font-body);
+    font-synthesis: none;
+    font-kerning: none;
+    font-variant-ligatures: none;
+    text-rendering: optimizeSpeed;
+    -webkit-font-smoothing: none;
+    image-rendering: pixelated;
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+    cursor: url("/cursors/arrow.png") 1 1, default;
+    cursor: image-set(url("/cursors/arrow.png") 1x, url("/cursors/arrow@2x.png") 2x) 1 1, default;
+}
+
+body {
+    margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+    margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+strong,
+b,
+th {
+    font-weight: normal;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-chrome);
+    line-height: var(--leading-chrome);
+}
+
+em,
+i {
+    font-style: normal;
+}
+
+img {
+    display: block;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+a,
+button:not(:disabled),
+label[for],
+summary,
+[role="button"] {
+    cursor: url("/cursors/hand.png") 5 1, pointer;
+    cursor: image-set(url("/cursors/hand.png") 1x, url("/cursors/hand@2x.png") 2x) 5 1, pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+}
+
+:focus-visible {
+    outline: 1px dotted var(--ink);
+    outline-offset: 1px;
+}
+
+::selection {
+    background: var(--grape);
+    color: var(--ink);
+}
+
+.text-chrome {
+    font-family: var(--font-chrome);
+    line-height: var(--leading-chrome);
+}
+
+.text-body {
+    font-family: var(--font-body);
+    line-height: var(--leading-body);
+}
+
+.text-small {
+    font-family: var(--font-small);
+    line-height: var(--leading-small);
+}
+
+.text-display {
+    font-family: var(--font-chrome);
+    font-size: var(--text-display);
+    line-height: var(--leading-display);
+}
+
+.text-muted {
+    color: var(--ink-soft);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

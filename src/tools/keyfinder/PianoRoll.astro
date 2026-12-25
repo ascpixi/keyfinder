@@ -1,0 +1,75 @@
+<div class="piano-roll" data-piano-roll>
+    <canvas aria-hidden="true"></canvas>
+    <div class="piano-roll__labels" data-roll-labels aria-hidden="true"></div>
+</div>
+
+<style>
+    .piano-roll {
+        --strip-height: 14px;
+        --ruler-height: var(--strip-height);
+        --roll-row: var(--paper);
+        --roll-row-sharp: var(--face-light);
+        --roll-row-highlight: var(--tangerine-light);
+        --roll-row-sharp-highlight: var(--tangerine);
+        --roll-row-chord: var(--grape-light);
+        --roll-row-sharp-chord: var(--grape-light);
+        --roll-grid: var(--face-shade);
+        --roll-bar: var(--face-deep);
+        --roll-octave: var(--face-shade);
+        --roll-note: var(--grape);
+        --roll-note-light: var(--grape-light);
+        --roll-note-outside: var(--face-deep);
+        --roll-outline: var(--ink);
+        --roll-white-key: var(--paper);
+        --roll-black-key: var(--ink);
+        --roll-key-edge: var(--face-deep);
+        --roll-marker: var(--grape-deep);
+
+        position: relative;
+        padding-top: var(--ruler-height);
+        background: var(--face);
+    }
+
+    .piano-roll[data-has-markers] {
+        --ruler-height: calc(var(--strip-height) * 2);
+    }
+
+    canvas {
+        display: block;
+        image-rendering: pixelated;
+    }
+
+    .piano-roll__labels {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+    }
+
+    .piano-roll__labels :global(.piano-roll__label) {
+        position: absolute;
+        left: var(--left);
+        padding-left: 2px;
+        font-family: var(--font-small);
+        line-height: var(--leading-small);
+        white-space: nowrap;
+    }
+
+    .piano-roll__labels :global(.piano-roll__label--bar) {
+        top: 1px;
+        color: var(--ink-soft);
+    }
+
+    .piano-roll__labels :global(.piano-roll__label--marker) {
+        top: var(--strip-height);
+        font-family: var(--font-chrome);
+        line-height: var(--strip-height);
+    }
+
+    .piano-roll__labels :global(.piano-roll__label--octave) {
+        top: calc(var(--ruler-height) + var(--top) - var(--leading-small));
+        left: auto;
+        right: calc(100% - 32px);
+        color: var(--ink-soft);
+    }
+</style>

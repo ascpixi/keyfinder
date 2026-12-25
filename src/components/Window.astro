@@ -1,0 +1,162 @@
+---
+/**
+ * Opens at `x`, `y` on the desktop, or in the center of it if they're left out.
+ */
+interface Props {
+    id: string;
+    title: string;
+    width: number;
+    x?: number;
+    y?: number;
+    hidden?: boolean;
+}
+
+const { id, title, width, x, y, hidden = false } = Astro.props;
+const titleId = `${id}-title`;
+const placed = x !== undefined && y !== undefined;
+const position = placed ? `--x: ${x}px; --y: ${y}px; ` : "";
+---
+
+<section
+    class="window"
+    id={id}
+    data-window
+    data-window-centered={!placed || undefined}
+    hidden={hidden}
+    style={`${position}--width: ${width}px`}
+    aria-labelledby={titleId}
+>
+    <header class="titlebar" data-window-handle>
+        <button type="button" class="close" data-window-close aria-label={`Close ${title}`}></button>
+        <span class="stripes" aria-hidden="true"></span>
+        <h2 class="title" id={titleId}>{title}</h2>
+        <span class="stripes" aria-hidden="true"></span>
+    </header>
+    <div class="body">
+        <slot />
+    </div>
+</section>
+
+<script>
+    import { manageWindows } from "./window-manager.ts";
+
+    manageWindows();
+</script>
+
+<style>
+    .window {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        left: var(--x);
+        top: var(--y);
+        width: var(--width);
+        max-width: 100%;
+        border: 2px solid transparent;
+        border-image: url("/patterns/window.png") 2 fill / 2px;
+    }
+
+    .window[hidden] {
+        display: none;
+    }
+
+    .window::after {
+        content: "";
+        position: absolute;
+        inset: 2px -6px -6px 2px;
+        background: url("/patterns/shadow.png") 0 0 / 2px 2px;
+        clip-path: polygon(
+            calc(100% - 4px) 0,
+            100% 0,
+            100% 100%,
+            0 100%,
+            0 calc(100% - 4px),
+            calc(100% - 4px) calc(100% - 4px)
+        );
+        pointer-events: none;
+    }
+
+    .titlebar {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        height: 20px;
+        padding: 0 calc(3px + 12px + var(--space-2)) 0 3px;
+        font-family: var(--font-chrome);
+        line-height: var(--leading-chrome);
+        white-space: nowrap;
+        user-select: none;
+        touch-action: none;
+        cursor: url("/cursors/grab.png") 8 8, grab;
+        cursor: image-set(url("/cursors/grab.png") 1x, url("/cursors/grab@2x.png") 2x) 8 8, grab;
+    }
+
+    .close {
+        flex: none;
+        width: 12px;
+        height: 12px;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: url("/patterns/close.png") 0 0 / 12px 12px;
+    }
+
+    .close:hover {
+        background-image: url("/patterns/close-hover.png");
+    }
+
+    .close:active {
+        background-image: url("/patterns/close-pressed.png");
+    }
+
+    .stripes {
+        flex: 1;
+        align-self: stretch;
+        margin: 4px 0;
+        background: url("/patterns/pinstripe.png") 0 0 / 1px 2px;
+    }
+
+    .title {
+        flex: none;
+        max-width: calc(100% - 40px);
+        overflow: hidden;
+        padding: 0 var(--space-2);
+        font-size: var(--text);
+    }
+
+    .window:not([data-active]) .stripes,
+    .window:not([data-active]) .close {
+        visibility: hidden;
+    }
+
+    .window:not([data-active]) .title {
+        color: var(--ink-disabled);
+    }
+
+    .body {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+        min-height: 0;
+        padding: 0 var(--space-3) var(--space-3);
+    }
+
+    :global(html[data-dragging-window]),
+    :global(html[data-dragging-window] *) {
+        cursor: url("/cursors/grabbing.png") 8 8, grabbing !important;
+        cursor: image-set(url("/cursors/grabbing.png") 1x, url("/cursors/grabbing@2x.png") 2x) 8 8, grabbing !important;
+    }
+
+    @media (width <= 640px) {
+        .window {
+            position: relative;
+            left: auto;
+            top: auto;
+            width: auto;
+        }
+
+        .titlebar {
+            cursor: inherit;
+        }
+    }
+</style>

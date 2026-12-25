@@ -1,0 +1,15 @@
+.meter {
+    --value: 0;
+    width: 100%;
+    height: 12px;
+    border: 2px solid transparent;
+    border-image: url("/patterns/well.png") 2 / 2px;
+    background: url("/patterns/meter-track.png") 0 0 / 4px 2px padding-box;
+}
+
+.meter__fill {
+    width: round(down, calc(clamp(0, var(--value), 1) * 100%), 1px);
+    height: 100%;
+    border-right: round(up, min(1px, var(--value) * 100px, (1 - var(--value)) * 100px), 1px) solid var(--ink);
+    background: var(--grape) url("/patterns/meter-fill.png") 0 0 / 2px 2px;
+}

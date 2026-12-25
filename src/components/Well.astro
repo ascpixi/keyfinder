@@ -1,0 +1,56 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+    flush?: boolean;
+}
+
+const { flush = false, class: className, ...attributes } = Astro.props;
+---
+
+<div class:list={["well", flush && "well--flush", className]} {...attributes}>
+    <slot />
+</div>
+
+<style>
+    .well {
+        position: relative;
+        padding: var(--space-3) var(--space-4);
+        border: 2px solid transparent;
+        border-image: url("/patterns/well.png") 2 fill / 2px;
+    }
+
+    .well--flush {
+        padding: 0;
+    }
+
+    .well[data-dragover] {
+        border-image: url("/patterns/well-dragover.png") 2 / 2px;
+        background: url("/patterns/dropzone.png") 0 0 / 2px 2px padding-box;
+    }
+
+    .well[data-dragover]::after {
+        content: "";
+        position: absolute;
+        inset: 1px;
+        background:
+            url("/patterns/ants-x.png") 0 0 / 4px 1px repeat-x,
+            url("/patterns/ants-x.png") 0 100% / 4px 1px repeat-x,
+            url("/patterns/ants-y.png") 0 0 / 1px 4px repeat-y,
+            url("/patterns/ants-y.png") 100% 0 / 1px 4px repeat-y;
+        animation: march 0.5s steps(4) infinite;
+        pointer-events: none;
+    }
+
+    @keyframes march {
+        to {
+            background-position: 4px 0, -4px 100%, 0 -4px, 100% 4px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .well[data-dragover]::after {
+            animation: none;
+        }
+    }
+</style>

@@ -1,0 +1,49 @@
+.button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    height: var(--control-height);
+    margin: 0;
+    padding: 0 10px;
+    border: 2px solid transparent;
+    border-image: url("/patterns/button.png") 2 fill / 2px;
+    background: none;
+    font-family: var(--font-chrome);
+    line-height: var(--leading-chrome);
+    white-space: nowrap;
+    user-select: none;
+}
+
+.button--primary {
+    border-image-source: url("/patterns/button-primary.png");
+}
+
+.button--accent {
+    border-image-source: url("/patterns/button-accent.png");
+}
+
+.button:active:not(:disabled),
+.button[aria-pressed="true"] {
+    padding: 1px 9px 0 11px;
+    border-image-source: url("/patterns/button-pressed.png");
+}
+
+.button--primary:active:not(:disabled),
+.button--primary[aria-pressed="true"] {
+    border-image-source: url("/patterns/button-primary-pressed.png");
+}
+
+.button--accent:active:not(:disabled),
+.button--accent[aria-pressed="true"] {
+    border-image-source: url("/patterns/button-accent-pressed.png");
+}
+
+.button:disabled {
+    border-image-source: url("/patterns/button-disabled.png");
+    border-image-repeat: repeat;
+    color: var(--ink-disabled);
+}
+
+.button img {
+    flex: none;
+}

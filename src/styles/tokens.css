@@ -1,0 +1,47 @@
+:root {
+    --ink: #000;
+    --ink-soft: #555;
+    --paper: #fff;
+    --face-light: #eee;
+    --face: #ddd;
+    --face-shade: #bbb;
+    --face-deep: #888;
+    --ink-disabled: var(--face-deep);
+    --desktop: #6e5ca8;
+    --grape-light: #e0daf5;
+    --grape: #b0a2e6;
+    --grape-shade: #8470c8;
+    --grape-deep: #524099;
+    --tangerine-light: #ffd9b0;
+    --tangerine: #ffa24a;
+    --tangerine-shade: #e57a14;
+    --tangerine-deep: #a85200;
+
+    /*
+     * These are pixel fonts, each drawn on a whole-pixel grid at 12px. We can only use them
+     * at 12px or 24px (2x). The line heights leave an even amount of leading, so that the
+     * baseline lands on a whole pixel: Charcoal's box is 14px, Geneva 12's is 11px, and
+     * Geneva 9's is 10px.
+     */
+    --font-chrome: "KF Charcoal", "Charcoal", "Chicago", sans-serif;
+    --font-body: "KF Geneva 12", "Geneva", sans-serif;
+    --font-small: "KF Geneva 9", "Geneva", sans-serif;
+    --text: 12px;
+    --text-display: 24px;
+    --leading-chrome: 16px;
+    --leading-body: 15px;
+    --leading-small: 12px;
+    --leading-display: 32px;
+
+    --space-1: 2px;
+    --space-2: 4px;
+    --space-3: 6px;
+    --space-4: 8px;
+    --space-5: 12px;
+    --space-6: 16px;
+    --space-7: 24px;
+
+    --pixel-scale: 1;
+    --menubar-height: 20px;
+    --control-height: 20px;
+}

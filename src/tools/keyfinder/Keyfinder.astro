@@ -1,0 +1,130 @@
+---
+import Meter from "../../components/Meter.astro";
+import Well from "../../components/Well.astro";
+import Window from "../../components/Window.astro";
+import PianoRoll from "./PianoRoll.astro";
+---
+
+<Window id="keyfinder" title="Keyfinder" width={432}>
+    <Well flush data-drop-target>
+        <label class="drop">
+            <img src={`${import.meta.env.BASE_URL}icons/score.png`} width="32" height="32" alt="" />
+            <span class="text-display">Drop a score here</span>
+            <span class="text-small text-muted">FL Studio pattern or MIDI file</span>
+            <input class="visually-hidden" type="file" accept=".fsc,.mid,.midi" data-file-input />
+        </label>
+    </Well>
+    <section class="results" data-results hidden>
+        <Well flush>
+            <PianoRoll />
+        </Well>
+        <header class="verdict">
+            <p class="text-display" data-headline></p>
+            <p data-summary></p>
+        </header>
+        <div class="groups" data-groups></div>
+    </section>
+    <p class="status text-small" data-status aria-live="polite">Or click to choose a file.</p>
+</Window>
+
+<template id="result-group">
+    <section class="group">
+        <h3 class="group__title" data-group-title></h3>
+        <Well flush>
+            <ol class="rank-list"></ol>
+        </Well>
+    </section>
+</template>
+
+<template id="key-row">
+    <li class="rank-row">
+        <span class="rank-row__rank"></span>
+        <span class="rank-row__name"></span>
+        <span class="rank-row__detail"></span>
+        <Meter value={0} />
+    </li>
+</template>
+
+<template id="chord-row">
+    <li class="rank-row rank-row--chord">
+        <span class="rank-row__rank"></span>
+        <span class="rank-row__name"></span>
+        <span class="rank-row__detail"></span>
+        <span class="rank-row__aside text-small text-muted"></span>
+    </li>
+</template>
+
+<script>
+    import { listenForScores } from "./drop.ts";
+
+    listenForScores();
+</script>
+
+<style>
+    .drop {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--space-2);
+        padding: var(--space-6) var(--space-4);
+    }
+
+    .drop:has(:focus-visible) {
+        outline: 1px dotted var(--ink);
+        outline-offset: -4px;
+    }
+
+    .results {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+    }
+
+    .results[hidden] {
+        display: none;
+    }
+
+    .status {
+        margin: 0 calc(-1 * var(--space-3)) calc(-1 * var(--space-3));
+        padding: var(--space-2) var(--space-4) 5px;
+        border-top: 1px solid var(--face-shade);
+        box-shadow: inset 0 1px var(--paper);
+        color: var(--ink-soft);
+    }
+
+    .verdict {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-1);
+        padding: var(--space-2) var(--space-1) 0;
+    }
+
+    .verdict p:empty {
+        display: none;
+    }
+
+    .groups,
+    .group {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+    }
+
+    .group__title {
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+    }
+
+    .group__title::after {
+        content: "";
+        flex: 1;
+        height: 2px;
+        border-top: 1px solid var(--face-deep);
+        border-bottom: 1px solid var(--paper);
+    }
+
+    .group__title:empty {
+        display: none;
+    }
+</style>
